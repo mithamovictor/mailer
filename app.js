@@ -4,7 +4,7 @@ const router = express.Router()
 const nodemailer = require('nodemailer')
 const cors = require('cors')
 const creds = require('./config')
-const port = process.env.PORT || 3000
+const port = process.env.PORT || 3002
 
 const transport = {
     host: 'smtp.gmail.com',
