@@ -55,7 +55,7 @@ router.post('/send', (req, res, next)=>{
                 to: name + '<' + email + '>',
                 replyTo: "Academic Prowess <info@academicprowess.com>",
                 subject: subject,
-                text: `Thank you for contacting us!\n\nForm details\nName: ${name}\n Email: ${email}\n Message: ${message}`
+                text: `Thank you for contacting Academic Prowess!\n\nWe have received your message as below: \nName: ${name}\nEmail: ${email}\nMessage: ${message}\n\nWe will get back to you as soon as possible.\nKind Regards,\nAcademic Prowess Admin.`
             }, (error, info)=>{
                 if(error) {
                     console.log(error)

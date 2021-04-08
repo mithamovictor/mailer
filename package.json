@@ -4,7 +4,8 @@
     "description": "App to handle mail for academic prowess",
     "main": "app.js",
     "scripts": {
-        "start": "nodemon app.js"
+        "start": "node app.js",
+        "dev": "nodemon app.js"
     },
     "repository": {
         "type": "git",
@@ -14,10 +15,12 @@
     "author": "Karungaru Technologies",
     "license": "GPL-2.0-or-later",
     "homepage": "https://github.com/karungaru-tech/ap_mail#readme",
+    "devDependencies": {
+        "nodemon": "^2.0.7"
+    },
     "dependencies": {
         "cors": "^2.8.5",
         "express": "^4.17.1",
-        "nodemailer": "^6.5.0",
-        "nodemon": "^2.0.7"
+        "nodemailer": "^6.5.0"
     }
 }
