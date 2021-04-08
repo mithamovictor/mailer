@@ -4,7 +4,7 @@ const router = express.Router()
 const nodemailer = require('nodemailer')
 const cors = require('cors')
 const creds = require('./config')
-const port = 3002
+const port = process.env.PORT || 3000
 
 const transport = {
     host: 'smtp.gmail.com',
@@ -49,6 +49,20 @@ router.post('/send', (req, res, next)=>{
             res.json({
                 status: 'success'
             })
+
+            transporter.sendMail({
+                from: "Academic Prowess <info@academicprowess.com>",
+                to: name + '<' + email + '>',
+                replyTo: "Academic Prowess <info@academicprowess.com>",
+                subject: subject,
+                text: `Thank you for contacting us!\n\nForm details\nName: ${name}\n Email: ${email}\n Message: ${message}`
+            }, (error, info)=>{
+                if(error) {
+                    console.log(error)
+                } else{
+                    console.log('Message sent: ' + info.response)
+                }
+            })
         }
     })
 })
@@ -56,6 +70,6 @@ router.post('/send', (req, res, next)=>{
 app.use(cors())
 app.use(express.json())
 app.use('/', router)
-app.listen(port, ()=>{
+app.listen( port, ()=>{
     console.log('Server is now running on port ' + port)
 })
