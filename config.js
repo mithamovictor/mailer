@@ -1,4 +1,4 @@
 module.exports = {
-    USER: 'acad.prowess@gmail.com',
-    PASS: 'tzzspeigcpxikech'
+    USER: 'vickarungaru@gmail.com',
+    PASS: 'uesaiekmzixpdjtv'
 }
