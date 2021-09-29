@@ -30,11 +30,11 @@ router.post('/send', (req, res, next)=>{
     const subject = req.body.subject
     const email = req.body.email
     const message = req.body.message
-    const content = `name: ${name} \n email: ${email} \n message: ${message} `
+    const content = `Hi Victor,\n\nPlease recieve the following message via your portfolio contact form:\n\nName: ${name} \nEmail: ${email} \nMessage: ${message}\n\nRegards,\n${name}`
 
     const mail = {
         from: name + '<' + email + '>',
-        to: 'info@academicprowess.com',
+        to: 'vickarungaru@gmail.com',
         replyTo: name + '<' + email + '>',
         subject: subject,
         text: content
@@ -51,11 +51,11 @@ router.post('/send', (req, res, next)=>{
             })
 
             transporter.sendMail({
-                from: "Academic Prowess <info@academicprowess.com>",
+                from: "Karungaru Mithamo <vickarungaru@gmail.com>",
                 to: name + '<' + email + '>',
-                replyTo: "Academic Prowess <info@academicprowess.com>",
+                replyTo: "Karungaru Mithamo <vickarungaru@gmail.com>",
                 subject: subject,
-                text: `Thank you for contacting Academic Prowess!\n\nWe have received your message as below: \nName: ${name}\nEmail: ${email}\nMessage: ${message}\n\nWe will get back to you as soon as possible.\nKind Regards,\nAcademic Prowess Admin.`
+                text: `Dear ${name},\n\nThank you for contacting me.\n\nI have received your message as below:\nName: ${name}\nEmail: ${email}\nMessage: ${message}\n\nI will get back to you as soon as possible.\n\nKind Regards,\nKarungaru Mithamo`
             }, (error, info)=>{
                 if(error) {
                     console.log(error)
