@@ -34,34 +34,22 @@ router.post('/send', (req, res, next)=>{
 
     const mail = {
         from: name + '<' + email + '>',
-        to: 'vickarungaru@gmail.com',
+        to: 'hello@mithamo.cc',
         replyTo: name + '<' + email + '>',
         subject: subject,
         text: content
     }
 
-    transporter.sendMail(mail, (err, data)=>{
-        if(err) {
+    transporter.sendMail(mail, (error, info)=>{
+        if(error) {
+            console.error(error);
             res.json({
                 status: 'fail'
             })
         } else {
+            console.log('Message sent: ' + JSON.stringify(info))
             res.json({
                 status: 'success'
-            })
-
-            transporter.sendMail({
-                from: "Karungaru Mithamo <vickarungaru@gmail.com>",
-                to: name + '<' + email + '>',
-                replyTo: "Karungaru Mithamo <vickarungaru@gmail.com>",
-                subject: subject,
-                text: `Dear ${name},\n\nThank you for contacting me.\n\nI have received your message as below:\nName: ${name}\nEmail: ${email}\nMessage: ${message}\n\nI will get back to you as soon as possible.\n\nKind Regards,\nKarungaru Mithamo`
-            }, (error, info)=>{
-                if(error) {
-                    console.log(error)
-                } else{
-                    console.log('Message sent: ' + info.response)
-                }
             })
         }
     })
